@@ -1,3 +1,6 @@
+# **Pota**
+
+---
 # Overview
 
 Pota is a [fungeoidal](https://esolangs.org/wiki/Fungeoid) programming language, largely inspired by [Befunge](https://esolangs.org/wiki/Befunge).
@@ -11,7 +14,13 @@ Pota is a [fungeoidal](https://esolangs.org/wiki/Fungeoid) programming language,
 - **Self-modifying**: a Pota program can read and modify its own code thanks to the `g` (Get) and `p` (Put) instructions.
 - **Fake multi-threading**: more Pointers can be spawned with the `&` (Spawn) instruction, but their actions are performed sequentially, so that there is no actual speedup.
 
+## "Hello Pota!"
+Before you start diving into the language, take a look at the classical "Hello Pota!" program:
+```
+    "Hello Pota!"o;
+```
 
+---
 # The Language
 
 ## Code

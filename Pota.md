@@ -44,7 +44,7 @@ The execution ends when there are no more Pointers alive.
 ### Birth, Movement, Death
 When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue; then, the program execution goes on.  
 
-If a Pointer is on an empty cell and sees nothing but empty cells in the cells ahead, it will eventually wrap around to the other side of the code; the exact moment when this happens is implementation&#x2011;defined, though.  
+If a Pointer is on an empty cell and sees nothing but empty cells ahead of it, it will eventually wrap around to the other side of the code; the exact moment when this happens is implementation&#x2011;defined, though.  
 If, instead, is on the negative side of the code (either `x<0` or `y<0`), then it will immediately wrap around, without ever reading the instructions in the cell it was on.
 
 When a Pointer executes the `;` (Die) instruction it immediately dies (stops being alive).

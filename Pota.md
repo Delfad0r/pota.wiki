@@ -17,7 +17,7 @@ Pota is a [fungeoidal](https://esolangs.org/wiki/Fungeoid) programming language,
 ## Code
 Pota source files have the extension `.pota`.
 
-Pota code is a 2D potentially infinite grid, where each cell stores a character; empty cells act as if they contained an empty space. Cells are referenced to with pairs of coordinates `(x, y)` where `x` stands for "character" and `y` stands for "line". `x` and `y` are both 0&#x2011;indexed; `(0, 0)` is the top&#x2011;left cell. Note that if the first line begins with `#!` it is ignored by the interpreter in order to allow shebang&#x2011;ed scripts; in this case the second line has index 0 instead of the first.
+Pota code is a 2D potentially infinite grid, where each cell stores a character; empty cells act as if they contained an empty space. Cells are referenced to with pairs of coordinates `(x,y)` where `x` stands for "character" and `y` stands for "line". `x` and `y` are both 0&#x2011;indexed; `(0,0)` is the top&#x2011;left cell. Note that if the first line begins with `#!` it is ignored by the interpreter in order to allow shebang&#x2011;ed scripts; in this case the second line has index 0 instead of the first.
 
 When the program starts, all the cells contain at most one character, but nothing stops them from storing strings of arbitrary length later in the execution: in Pota, characters are just strings of length 1, and the code can be modified at runtime. So, in general, a cell contains a string of 0 or more characters.  
 Note that an empty cell and a cell storing an empty string are different things: the former is a cell whose value was not specified in the code, and thus defaults to containing an empty space `" "`, while the latter *does* store an empty string `""`.
@@ -27,8 +27,8 @@ Pointers are the objects that execute instructions found in the source code, and
 
 The behaviour of a Pointer is determined by the following variables.
 - **Id**: a unique identifier of the Pointer, used to send messages between Pointers.
-- **Position**: a pair of `(x, y)` coordinates representing the location of the Pointer.
-- **Direction**: one of `(1, 0)` (right), `(-1, 0)` (left), `(0, 1)` (down), `(0, -1)` (up)
+- **Position**: a pair of `(x,y)` coordinates representing the location of the Pointer.
+- **Direction**: one of `(1,0)` (right), `(-1,0)` (left), `(0,1)` (down), `(0,-1)` (up)
 - **Stacks**: a stack of stacks; it is the main storage system for the Pointer; many instructions interact in different ways with it, but only the topmost stack can be accessed; recall that the only data type in Pota is `string`, so stacks can only hold strings.
 - **Messages**: a FIFO queue that collects messages sent by other Pointers (or possibly by the Pointer to itself).
 - **Instructions**: a queue that stores instructions to be executed and supports insertion to both front and back and deletion from the front.
@@ -43,8 +43,25 @@ The execution ends when there are no more Pointers alive.
 
 ### Birth, Movement, Death
 When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue; then, the program execution goes on.  
+When the program execution begins, a single Pointer is created at `(0, 0)` facing right.
 
 If a Pointer is on an empty cell and sees nothing but empty cells ahead of it, it will eventually wrap around to the other side of the code; the exact moment when this happens is implementation&#x2011;defined, though.  
-If, instead, is on the negative side of the code (either `x<0` or `y<0`), then it will immediately wrap around, without ever reading the instructions in the cell it was on.
+If, instead, a Pointer is on the negative side of the code (either `x<0` or `y<0`), then it will immediately wrap around, without even reading the instructions in the cell it was on.
 
 When a Pointer executes the `;` (Die) instruction it immediately dies (stops being alive).
+
+## Instructions
+Here is the complete list of Pota instructions; more detailed descriptions follow.
+
+| Instruction 	| Name 	| Description 	|
+|-------------	|------	|-------------	|
+|`>``<``v``^`|Arrows|Change the direction of the Pointer.|
+|`/``\``_``|``x`|Mirrors|Change the direction of the Pointer depending on the current direction. `x` chooses a random direction.|
+|`!`|Skip|Skip the next instruction/set of instructions.|
+|`?`|CondSkip|Conditional skip: pop `x` from the stack and skip the next instruction/set of instructions if `x` is anything but `"0"`.|
+|`"``'`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
+|`0``1``2``3``4`  `5``6``7``8``9`|Digits|Push the corresponding digit to the stack.|
+|`w`|Where|If `(x,y)` is the position of the Pointer, pop `x` and `y` to the stack.|
+|`j`|Jump|Pop `y` and `x` from the stack, and jump to `(x,y)`|
+|`+``-``*``%`|Arith|Pop `y` and `x` from the stack, and push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.
+|`.`|Concat|Pop `y` and `x` from the stack, and push their string&#x2011;wise concatenation `x+y`.

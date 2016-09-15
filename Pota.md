@@ -20,7 +20,7 @@ Pota source files have the extension `.pota`.
 Pota code is a 2D potentially infinite grid, where each cell stores a character; empty cells act as if they contained an empty space. Cells are referenced to with pairs of coordinates `(x, y)` where `x` stands for "character" and `y` stands for "line". `x` and `y` are both 0&#x2011;indexed; `(0, 0)` is the top&#x2011;left cell. Note that if the first line begins with `#!` it is ignored by the interpreter in order to allow shebang&#x2011;ed scripts; in this case the second line has index 0 instead of the first.
 
 When the program starts, all the cells contain at most one character, but nothing stops them from storing strings of arbitrary length later in the execution: in Pota, characters are just strings of length 1, and the code can be modified at runtime. So, in general, a cell contains a string of 0 or more characters.  
-Note that an empty cell and a cell storing an empty string are different things: the former is a cell whose value was not specified in the code, and thus defaults to containing an empty space (" "), while the latter *does* store an empty string ("").
+Note that an empty cell and a cell storing an empty string are different things: the former is a cell whose value was not specified in the code, and thus defaults to containing an empty space `" "`, while the latter *does* store an empty string `""`.
 
 ## Pointers
 Pointers are the objects that execute instructions found in the source code, and they do this by physically moving on the code itself.
@@ -45,6 +45,6 @@ The execution ends when there are no more Pointers alive.
 When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue; then, the program execution goes on.  
 
 If a Pointer is on an empty cell and sees nothing but empty cells in the cells ahead, it will eventually wrap around to the other side of the code; the exact moment when this happens is implementation&#x2011;defined, though.  
-If, instead, is on the negative side of the code (either `x<0` or `y<0`), then it will immediately wrap around, without ever reading the instructions on the cell it was on.
+If, instead, is on the negative side of the code (either `x<0` or `y<0`), then it will immediately wrap around, without ever reading the instructions in the cell it was on.
 
 When a Pointer executes the `;` (Die) instruction it immediately dies (stops being alive).

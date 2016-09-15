@@ -58,15 +58,15 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`>``<``v``^`|Arrows|Change the direction of the Pointer.|
 |`/``\``_``|``x`|Mirrors|Change the direction of the Pointer depending on the current direction. `x` chooses a random direction.|
 |`!`|Skip|Skip the next instruction/set of instructions.|
-|`?`|CondSkip|Conditional skip: pop `x` from the stack, and skip the next instruction/set of instructions if `x` is anything but `"0"`.|
+|`?`|CondSkip|Conditional skip: pop `x` from the stack and skip the next instruction/set of instructions if `x` is anything but `"0"`.|
 |`"``'`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
 |`0``1``2``3``4`  `5``6``7``8``9`|Digits|Push the corresponding digit to the stack.|
 |`w`|Where|If `(x,y)` is the position of the Pointer, push `x` and `y` to the stack.|
-|`j`|Jump|Pop `y` and `x` from the stack, and jump to `(x,y)`.|
-|`+``-``*``%`|Arith|Pop `y` and `x` from the stack, and push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
-|`.`|Concat|Pop `y` and `x` from the stack, and push their string&#x2011;wise concatenation `x+y`.|
-|`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, and push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
-|`,`|Duplicate|Pop `x` from the stack, and push `x` and `x`.|
+|`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`.|
+|`+``-``*``%`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
+|`.`|Concat|Pop `y` and `x` from the stack, then push their string&#x2011;wise concatenation `x+y`.|
+|`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
+|`,`|Duplicate|Pop `x` from the stack, then push `x` and `x`.|
 |`~`|Pop|Pop `x` from the stack.|
 |`$`|Swap|Pop `y` and `x` from the stack, then push `x` and `y`.|
 |`:`|SConcat|Concatenate all the strings in the stack in a single string.|
@@ -77,13 +77,13 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`d`|SDuplicate|Create a new stack identical to the underlying one.|
 |`l`|Length|Push the length of the stack to the stack.|
 |`` ` ``|Exec|Pop `x` from the stack, then push all the characters of `x` to the front of the instructions queue, so that the corresponding instructions are executed in order.|
-|`g`|Get|Pop `y` and `x` from the stack, and push the value of cell `(x,y)`.|
-|`p`|Put|Pop `y`, `x` and `v` from the stack, and set cell `(x, y)` to `v`.|
+|`g`|Get|Pop `y` and `x` from the stack, then push the value of cell `(x,y)`.|
+|`p`|Put|Pop `y`, `x` and `v` from the stack and set cell `(x, y)` to `v`.|
 |`&`|Spawn|Pop `x` from the stack, then create a new Pointer in the cell in front of the current position of the Pointer; the new Pointer will have the same direction as the old one, and `x` elements will be transferred from the stack of the old Pointer to that of the new one.|
 |`#`|Wait|Wait until the messages queue is not empty, then push one message to the stack, removing it from the queue.|
 |`@`|Send|Pop `y` and `x` from the stack, then send the message `x` to Pointer with id `y`.|
 |`y`|Id|Push the id of the Pointer to the stack.|
-|`c`|Chr|Pop `x` from the stack, and push the character with ASCII value `x`.|
+|`c`|Chr|Pop `x` from the stack, then push the character with ASCII value `x`.|
 |`i`|In|Read one character from `stdin` and push it to the stack.|
 |`o`|Out|Pop `x` from the stack and print it.|
 |`;`|Die|Stop being alive.|

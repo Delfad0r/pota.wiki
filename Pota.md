@@ -65,7 +65,15 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`j`|Jump|Pop `y` and `x` from the stack, and jump to `(x,y)`.|
 |`+``-``*``%`|Arith|Pop `y` and `x` from the stack, and push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
 |`.`|Concat|Pop `y` and `x` from the stack, and push their string&#x2011;wise concatenation `x+y`.|
-|`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, and push `"1"` if `y operator x` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
+|`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, and push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
 |`,`|Duplicate|Pop `x` from the stack, and push `x` and `x`.|
 |`~`|Pop|Pop `x` from the stack.|
-|`$`|Swap|Pop `y` and `x` from the stack, then push `x` and `y`|.
+|`$`|Swap|Pop `y` and `x` from the stack, then push `x` and `y`.|
+|`:`|SConcat|Concatenate all the strings in the stack in a single string.|
+|`{``}`|Rotate|Rotate the stack respectively to the left and to the right.|
+|`e`|Explode|Pop `x` from the stack, then add a new stack containing the characters of `x`, in order.|
+|`n`|New|Pop `x` from the stack, then split the stack in two; the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
+|`m`|Merge|Merge the stack with the stack underlying; if the current stack is the only one, then empty it.|
+|`d`|SDuplicate|Create a new stack identical to the underlying one.|
+|`l`|Length|Push the length of the stack to the stack.|
+|`` ` ``|Exec|Pop `x` from the stack, then push all the characters of `x` to the front of the instructions queue, so that the corresponding instructions are executed in order.|

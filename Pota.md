@@ -51,7 +51,7 @@ If, instead, a Pointer is on the negative side of the code (either `x<0` or `y<0
 When a Pointer executes the `;` (Die) instruction it immediately dies (stops being alive).
 
 ## Instructions
-Here is the complete list of Pota instructions; more detailed descriptions follow.
+Here is the complete list of Pota instructions; more detailed descriptions follow (TODO).
 
 | Instruction 	| Name 	| Description 	|
 |-------------	|------	|-------------	|
@@ -77,3 +77,13 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`d`|SDuplicate|Create a new stack identical to the underlying one.|
 |`l`|Length|Push the length of the stack to the stack.|
 |`` ` ``|Exec|Pop `x` from the stack, then push all the characters of `x` to the front of the instructions queue, so that the corresponding instructions are executed in order.|
+|`g`|Get|Pop `y` and `x` from the stack, and push the value of cell `(x,y)`.|
+|`p`|Put|Pop `y`, `x` and `v` from the stack, and set cell `(x, y)` to `v`.|
+|`&`|Spawn|Pop `x` from the stack, then create a new Pointer in the cell in front of the current position of the Pointer; the new Pointer will have the same direction as the old one, and `x` elements will be transferred from the stack of the old Pointer to that of the new one.|
+|`#`|Wait|Wait until the messages queue is not empty, then push one message to the stack, removing it from the queue.|
+|`@`|Send|Pop `y` and `x` from the stack, then send the message `x` to Pointer with id `y`.|
+|`y`|Id|Push the id of the Pointer to the stack.|
+|`c`|Chr|Pop `x` from the stack, and push the character with ASCII value `x`.|
+|`i`|In|Read one character from `stdin` and push it to the stack.|
+|`o`|Out|Pop `x` from the stack and print it.|
+|`;`|Die|Stop being alive.|

@@ -77,7 +77,7 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
 |`,`|Duplicate|Pop `x` from the stack, then push `x` and `x`.|
 |`~`|Pop|Pop `x` from the stack.|
-|`$`|Swap|Pop `y` and `x` from the stack, then push `x` and `y`.|
+|`$`|Swap|Pop `y` and `x` from the stack, then push `y` and `x`.|
 |`:`|SConcat|Concatenate all the strings in the stack in a single string.|
 |`{``}`|Rotate|Rotate the stack respectively to the left and to the right.|
 |`e`|Explode|Pop `x` from the stack, then add a new stack containing the characters of `x`, in order.|

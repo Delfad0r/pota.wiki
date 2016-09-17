@@ -43,21 +43,18 @@ The behaviour of a Pointer is determined by the following variables.
 - **Instructions**: a queue that stores instructions to be executed and supports insertion to both front and back and deletion from the front.
 
 ### Program Execution
-The program is executed in *ticks*, or steps. During a tick, all Pointers currently alive do the following:
-- if their instructions queue is empty, they move one cell in the direction they are facing; then, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue;
+At the beginning of the program execution, a single Pointer is created at `(0,0)` facing right.  
+When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue. Then, until the Pointer is alive, it repeatedly performs the following operations:
+- if the instructions queue is empty, it moves one cell in the direction they are facing; then, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue;
 - otherwise, a single instruction is popped from the front of the instructions queue and executed.
-
-The order in which Pointers are processed in a single tick is unspecified and may change between ticks, although it is guaranteed that all Pointers are processed exactly once per tick.  
-The execution ends when there are no more Pointers alive.
-
-### Birth, Movement, Death
-When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue; then, the program execution goes on.  
-When the program execution begins, a single Pointer is created at `(0,0)` facing right.
 
 If a Pointer is on an empty cell and sees nothing but empty cells ahead of it, it will eventually wrap around to the other side of the code; the exact moment when this happens is implementation&#x2011;defined, though.  
 If, instead, a Pointer is on the negative side of the code (either `x<0` or `y<0`), then it will immediately wrap around, without even reading the instructions in the cell it was on.
 
-When a Pointer executes the `;` (Die) instruction it immediately dies (stops being alive).
+When a Pointer executes the `;` (Die) instruction it immediately dies (stops being alive).  
+The execution ends when there are no more Pointers alive.
+
+If there are multiple Pointers alive at the same time, the order of execution is unspecified. Thus, a program should never rely on a Pointer performing some operations before another Pointer, unless that program appropriately makes use of `#` (Wait) and `@` (Send) instructions for communication between Pointers.
 
 ## Instructions
 Here is the complete list of Pota instructions; more detailed descriptions follow (TODO).

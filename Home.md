@@ -93,6 +93,7 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`@`|Send|Pop `y` and `x` from the stack, then send the message `x` to Pointer with id `y`.|
 |`y`|Id|Push the id of the Pointer to the stack.|
 |`c`|Chr|Pop `x` from the stack, then push the character with ASCII value `x`.|
+|`a`|Ord|Pop `x` from the stack, then push the ASCII value of `x`.|
 |`i`|In|Read one character from `stdin` and push it to the stack.|
 |`o`|Out|Pop `x` from the stack and print it.|
 |`;`|Die|Stop being alive.|

@@ -26,7 +26,16 @@ Before you start diving into the language, take a look at the classical "Hello P
 ## Code
 Pota source files have the extension `.pota`.
 
-Pota code is a 2D potentially infinite grid, where each cell stores a character; empty cells act as if they contained an empty space. Cells are referenced to with pairs of coordinates `(x,y)` where `x` stands for "character" and `y` stands for "line". `x` and `y` are both 0&#x2011;indexed; `(0,0)` is the top&#x2011;left cell. Note that if the first line begins with `#!` it is ignored by the interpreter in order to allow shebang&#x2011;ed scripts; in this case the second line has index 0 instead of the first.
+Pota source code can be viewed as a 2D grid, where each cell stores a character; empty cells act as if they contained an empty space. Cells are referenced to with pairs of coordinates `(x,y)` where `x` stands for "character" and `y` stands for "line". `x` and `y` are both 0&#x2011;indexed; `(0,0)` is the top&#x2011;left cell. Note that if the first line begins with `#!` it is ignored by the interpreter in order to allow shebang&#x2011;ed scripts; in this case the second line has index 0 instead of the first.
+
+For instance, if the source code is the following
+
+```
+    >v
+    ^<
+```
+
+then cell `(0,0)` contains `>`, cell `(1,0)` contains `v`, cell `(1,1)` contains `<` and cell `(0,1)` contains `^`.
 
 When the program starts, all the cells contain at most one character, but nothing stops them from storing strings of arbitrary length later in the execution: in Pota, characters are just strings of length 1, and the code can be modified at runtime. So, in general, a cell contains a string of 0 or more characters.  
 Note that an empty cell and a cell storing an empty string are different things: the former is a cell whose value was not specified in the code, and thus defaults to containing an empty space `" "`, while the latter *does* store an empty string `""`.
@@ -38,7 +47,7 @@ The behaviour of a Pointer is determined by the following variables.
 - **Id**: a unique identifier of the Pointer, used to send messages between Pointers.
 - **Position**: a pair of `(x,y)` coordinates representing the location of the Pointer.
 - **Direction**: one of `(1,0)` (right), `(-1,0)` (left), `(0,1)` (down), `(0,-1)` (up)
-- **Stacks**: a stack of stacks; it is the main storage system for the Pointer; many instructions interact in different ways with it, but only the topmost stack can be accessed; recall that the only data type in Pota is `string`, so stacks can only hold strings.
+- **Stacks**: a stack of stacks; it is the main storage system for the Pointer; many instructions interact in different ways with it, but only the topmost stack can be accessed; when we say "the stack", we actually refer to the topmost stack in the stack of stacks; recall that the only data type in Pota is `string`, so stacks can only hold strings.
 - **Messages**: a FIFO queue that collects messages sent by other Pointers (or possibly by the Pointer to itself).
 - **Instructions**: a queue that stores instructions to be executed and supports insertion to both front and back and deletion from the front.
 
@@ -78,7 +87,7 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`:`|SConcat|Concatenate all the strings in the stack in a single string.|
 |`{``}`|Rotate|Rotate the stack respectively to the left and to the right.|
 |`e`|Explode|Pop `x` from the stack, then add a new stack containing the characters of `x`, in order.|
-|`n`|New|Pop `x` from the stack, then split the stack in two; the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
+|`n`|New|Pop `x` from the stack, then split the stack in two, creating a new one: the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
 |`m`|Merge|Merge the stack with the stack underlying; if the current stack is the only one, then empty it.|
 |`d`|SDuplicate|Create a new stack identical to the underlying one.|
 |`l`|Length|Push the length of the stack to the stack.|

@@ -43,7 +43,7 @@ The execution ends when there are no more Pointers alive.
 If there are multiple Pointers alive at the same time, the order of execution is unspecified. Thus, a program should never rely on a Pointer performing some operations before another Pointer, unless that program appropriately makes use of `#` (Wait) and `@` (Send) instructions for communication between Pointers.
 
 ## Instructions
-Here is the complete list of Pota instructions; more detailed descriptions follow (TODO).
+Here is the complete list of Pota instructions; see below for more detailed descriptions.
 
 | Instruction 	| Name 	| Description 	|
 |-------------	|------	|-------------	|
@@ -139,3 +139,18 @@ In this example the Pointer enters string mode and pushes `"!;0o"` to the stack.
 1. Pop `x` from the stack.
 1. If `x` is `"0"` do nothing, otherwise execute `!`.
 
+### StringMode
+When the Pointer executed one of `"` `'` it enters string mode: until a matching quote is found, all the characters encountered are added verbatim to a temporary string, that is pushed to the stack when the Pointer exits string mode.  
+For example, consider the following code:
+
+```
+"123abc;'"o;
+```
+
+In `(0,0)` the Pointer enter string mode, which lasts until `(9,0)`; here, string `"123abc;'"` is pushed to the stack, and is printed when `o` is executed. Note that `123abc;` are not executed as instructions, and even `'` is skipped, since it does not match the `"` quote.
+
+Consider the following more complicated example:
+
+```
+"A",o20p
+```

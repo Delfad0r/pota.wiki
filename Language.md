@@ -31,7 +31,7 @@ The behaviour of a Pointer is determined by the following variables.
 ### Program Execution
 At the beginning of the program execution, a single Pointer is created at `(0,0)` facing Right.  
 When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue. Then, until the Pointer is alive, it repeatedly performs the following operations:
-- if the instructions queue is empty, it moves one cell in the direction they are facing; then, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue;
+- if the instructions queue is empty, it moves one cell in the direction it is facing; then, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue;
 - otherwise, a single instruction is popped from the front of the instructions queue and executed.
 
 If a Pointer is on an empty cell and sees nothing but empty cells ahead of it, it will eventually wrap around to the other side of the code; the exact moment when this happens is implementation&#x2011;defined, though.  
@@ -54,7 +54,7 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 |`"``'`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
 |`0``1``2``3``4`  `5``6``7``8``9`|Digits|Push the corresponding digit to the stack.|
 |`w`|Where|If `(x,y)` is the position of the Pointer, push `x` and `y` to the stack.|
-|`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`.|
+|`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`; note that you have to jump to the cell *before* the one with the instructions you want to execute, because the Pointer will move before adding new instructions to the instructions queue.|
 |`+``-``*``%`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
 |`.`|Concat|Pop `y` and `x` from the stack, then push their string&#x2011;wise concatenation `x+y`.|
 |`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
@@ -152,5 +152,21 @@ In `(0,0)` the Pointer enter string mode, which lasts until `(9,0)`; here, strin
 Consider the following more complicated example:
 
 ```
-"A",o20p
+"o;"30p
 ```
+
+At the beginning, the Pointer enters string mode, reads `"o;"`, and exits string mode at `(3,0)`; so, at `(3,0)`, the stack looks like this: `["o;"]`. Then `3` and `0` are executed; when `p` is executed, the stack looks like this `["o;", "3", "0"]`, so value `"o;"` is put at `(3,0)`, where the `"` was. The Pointer wraps around and, at `(0,0)`, enters string mode again: it reads `"o"`, `";"`, then in `(3,0)` it reads `o;`, then `"3"`, `"0"`, `"p"`; finally, it wraps around and exits string mode at `(0,0)`. At this moment, the stack looks like this: `["o;o;30p"]`. The Pointer moves to `(1,0)`, where it executes `o` (printing `"o;o;30p"`), and then executes `;` and dies.
+
+Since in Pota numbers are strings, string mode is useful for pushing long numbers to the stack. For instance, the code `"123""456"+o;` will output `"579"`.
+
+### Cmp
+`=` is *string-wise* equality: for instance, `"1""01"=o;` will output `"0"`, since `"1"!="01"`, although `1=01`.
+
+The difference between `(` and `[` is subtle, but important. The former performs string&#x2011;wise lexicographical comparison, while the latter is for integer comparison: for instance, `"12""2"(o;` will output `"1"`, since "12" is lexicographically smaller than `"2"`, while `"12""2"[o;` will output `"0"`, since `12` is larger than `2`.
+
+Sometimes it is necessary to perform boolean algebra with values obtained from Cmp instructions. Pota does not have native logical operators, but those can be easily implemented.
+
+- `1$-` is equivalent to logical not.
+- `*` is equivalent to logical and.
+- `+0]` is equivalent to logical or, although if you want to use it in conjunction with `?` (CondSkip) you may as well write `+?`.
+- `+1=` is equivalent to logical xor.

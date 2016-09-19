@@ -1,6 +1,3 @@
-# **Pota**
-
----
 # Overview
 
 Pota is a [fungeoidal](https://esolangs.org/wiki/Fungeoid) programming language, largely inspired by [Befunge](https://esolangs.org/wiki/Befunge).
@@ -52,7 +49,7 @@ The behaviour of a Pointer is determined by the following variables.
 - **Instructions**: a queue that stores instructions to be executed and supports insertion to both front and back and deletion from the front.
 
 ### Program Execution
-At the beginning of the program execution, a single Pointer is created at `(0,0)` facing right.  
+At the beginning of the program execution, a single Pointer is created at `(0,0)` facing Right.  
 When a Pointer is created, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue. Then, until the Pointer is alive, it repeatedly performs the following operations:
 - if the instructions queue is empty, it moves one cell in the direction they are facing; then, all the characters in the string contained in the cell the Pointer is standing in are pushed, in order, to the back of the instructions queue;
 - otherwise, a single instruction is popped from the front of the instructions queue and executed.
@@ -103,3 +100,37 @@ Here is the complete list of Pota instructions; more detailed descriptions follo
 |`i`|In|Read one character from `stdin` and push it to the stack.|
 |`o`|Out|Pop `x` from the stack and print it.|
 |`;`|Die|Stop being alive.|
+
+### Arrows
+When one of the instructions `>``<``v``^` is executed, the direction of the Pointer changes immediately.
+- `>`: Right `(1,0)`
+- `<`: Left `(-1,0)`
+- `v`: Down `(0,1)`
+- `^`: Up `(0,-1)`
+
+For example, consider the following code:
+
+```
+    v
+    ^
+```
+
+At the beginning of the execution, a Pointer is created ad `(0,0)`, facing Right, but it immediately executes `v`, so its directions becomes Down. The Pointer then moves to `(0,1)`, where it executes `^`, so that it faces Up. With the next move, the Pointer goes to `(0,0)` again, where it executes `v` and changes its direction to Down. This sequence of actions is clearly repeated indefinitely, while the Pointer endlessly bounces from `(0,0)` to `(0,1)` and back.
+
+### Mirrors
+When one of the instructions `/``\``_``|``x` is executed, the direction of the Pointer changes immediately.  
+`x` selects a random direction.  
+The other mirrors behave as follows; if the direction was `(u,v)`, it becomes
+- `/`: `(-v,-u)`
+- `\`: `(v,u)`
+- `_`: `(u,-v)`
+- `|`: `(-u,v)`
+
+For example, consider the following code:
+
+```
+    /\
+    \/
+```
+
+The Pointer starts at `(0,0)` facing Right, but it immediately bounces against `/` and starts moving Up. Remember that Pota code grid is toroidal, so the Pointer wraps around to somewhere on the first column and keeps moving Up, until it bounces against `\` in `(0,1)`. Try to follow the path of the Pointer as it moves Left, wraps around, bounces against `/` in `(1,1)`, moves Down, wraps around again, bounces against `\` in `(1,0)`, moves Right and wraps around to `(0,0)`, finding himself stuck in an endless loop.

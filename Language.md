@@ -134,7 +134,8 @@ The Pointer starts at `(0,0)` facing Right, it executes `!` and thus skips `;`. 
 
 In this example the Pointer enters string mode and pushes `"!;0o"` to the stack. When `` ` `` is executed, instructions `! ; 0 o` are pushed to the instructions queue: `!` is executed, `;` is skipped, `0` and `o` are executed (so `"0"` is printed). Then, the Pointer moves to `(7,0)`, executes `;` and dies.
 
-`?` (CondSkip) is equivalent to the following:  
-1. Pop `x` from the stack.  
-2. If `x` is `"0"` do nothing, otherwise execute `!`.  
+`?` (CondSkip) is equivalent to the following:
+
+1. Pop `x` from the stack.
+1. If `x` is `"0"` do nothing, otherwise execute `!`.
 

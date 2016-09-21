@@ -63,6 +63,7 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 |`$`|Swap|Pop `y` and `x` from the stack, then push `y` and `x`.|
 |`:`|SConcat|Concatenate all the strings in the stack in a single string.|
 |`{``}`|Rotate|Rotate the stack respectively to the left and to the right.|
+|`r`|Reverse|Reverse the stack.|
 |`e`|Explode|Pop `x` from the stack, then add a new stack containing the characters of `x`, in order.|
 |`n`|New|Pop `x` from the stack, then split the stack in two, creating a new one: the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
 |`m`|Merge|Merge the stack with the stack underlying; if the current stack is the only one, then empty it.|

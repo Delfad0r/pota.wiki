@@ -47,17 +47,17 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 
 | Instruction 	| Name 	| Description 	|
 |-------------	|------	|-------------	|
-|`> < v ^`|Arrows|Change the direction of the Pointer.|
-|`/ \ _ | x`|Mirrors|Change the direction of the Pointer depending on the current direction. `x` chooses a random direction.|
+|`>``<``v``^`|Arrows|Change the direction of the Pointer.|
+|`/``\``_``|``x`|Mirrors|Change the direction of the Pointer depending on the current direction. `x` chooses a random direction.|
 |`!`|Skip|Skip the next instruction/set of instructions.|
 |`?`|CondSkip|Conditional skip: pop `x` from the stack and skip the next instruction/set of instructions if `x` is anything but `"0"`.|
-|`" '`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
-|`0 1 2 3 4`  `5 6 7 8 9`|Digits|Push the corresponding digit to the stack.|
+|`"``'`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
+|`0``1``2``3``4`  `5``6``7``8``9`|Digits|Push the corresponding digit to the stack.|
 |`w`|Where|If `(x,y)` is the position of the Pointer, push `x` and `y` to the stack.|
 |`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`; note that you have to jump to the cell *before* the one with the instructions you want to execute, because the Pointer will move before adding new instructions to the instructions queue.|
-|`+ - * %`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
+|`+``-``*``%`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
 |`.`|Concat|Pop `y` and `x` from the stack, then push their string&#x2011;wise concatenation `x+y`.|
-|`= ( ) [ ]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
+|`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
 |`,`|Duplicate|Pop `x` from the stack, then push `x` and `x`.|
 |`~`|Pop|Pop `x` from the stack.|
 |`$`|Swap|Pop `y` and `x` from the stack, then push `y` and `x`.|

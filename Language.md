@@ -138,7 +138,7 @@ In this example the Pointer enters string mode and pushes `"!;0o"` to the stack.
 `?` (CondSkip) is equivalent to the following:
 
 1. Pop `x` from the stack.
-1. If `x` is `"0"` do nothing, otherwise execute `!`.
+2. If `x` is `"0"` do nothing, otherwise execute `!`.
 
 ### StringMode
 When the Pointer executed one of `" '` it enters string mode: until a matching quote is found, all the characters encountered are added verbatim to a temporary string, that is pushed to the stack when the Pointer exits string mode.  
@@ -166,7 +166,6 @@ Since in Pota numbers are strings, string mode is useful for pushing long number
 The difference between `(` and `[` is subtle, but important. The former performs string&#x2011;wise lexicographical comparison, while the latter is for integer comparison: for instance, `"12""2"(o;` will output `"1"`, since "12" is lexicographically smaller than `"2"`, while `"12""2"[o;` will output `"0"`, since `12` is larger than `2`.
 
 Sometimes it is necessary to perform boolean algebra with values obtained from Cmp instructions. Pota does not have native logical operators, but those can be easily implemented.
-
 - `1$-` is equivalent to logical not.
 - `*` is equivalent to logical and.
 - `+0]` is equivalent to logical or, although if you want to use it in conjunction with `?` (CondSkip) you may as well write `+?` instead of `+0]?`.
@@ -185,8 +184,17 @@ When used in conjunction with `~` (Pop), `:` can be used to clear the stack (wha
 ### New, Merge, SDuplicate, Explode
 Pointers support multiple stacks, although only the topmost one can ever be accessed.
 
-`n` (New) splits the topmost stack: `x` is popped, then the last `x` elements of the stack are moved to a new stack, which is placed "on top" of the old one. For instance, if the stack is `["a", "b", "c", "2"]`, when `n` is executed `"2"` is popped, then the last `2` elements are moved to a new stack. In the end there will be two stacks, and they will look like this: `["a"] ["b", "c"]`.
+`n` (New) splits the topmost stack: `x` is popped, then the last `x` elements of the stack are moved to a new stack, which is placed "above" the old one. For instance, if the stack is `["a", "b", "c", "2"]`, when `n` is executed `"2"` is popped, then the last `2` elements are moved to a new stack. In the end there will be two stacks, and they will look like this: `["a"] ["b", "c"]`.
 
 `m` (Merge) merges the two topomost stacks. For instance, if there are three stacks `["a"] ["b", "c"] ["d", "e"]`, after executing `m` there will be two, looking like this: `["a"] ["b", "c", "d", "e"]`.  
 If there is only one stack, `m` will clear it.
 
+`d` (SDuplicate) creates a new stack identical to the topmost one and puts the new stack "above" the old one (or the other way around, not that it really matters). For instance, if there are two stacks `["a", "b"] ["c", "d"]`, aftere executing `d` there will be three, looking like this: `["a", "b"] ["c", "d"] ["c", "d"]`.
+
+`e` (Explode) pops `x`, then creates a new stack containing `x` "exploded" to characters. For instance, if the stack is `["ab", "cdefg"]`, after executing `e` there will be two stacks, looking like this: `["ab"] ["c", "d", "e", "f", "g"]`.
+
+### Get, Put
+Pota programs have the ability to read and modify their own source code. There are two main reasons for doing this.
+
+1. Storage: regions of the source code that are never visited by Pointers can be used to store and retrieve data. Negative regions of the code (either `x<0` or `y<0`) are well suited for this purpose, since a Pointer cannot visit them.
+2. Execution: regions of the source code that are eventually visited by Pointers can be modified to cleverly alter their behaviour in potentially infinitely many ways.

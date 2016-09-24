@@ -64,10 +64,10 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 |`:`|SConcat|Concatenate all the strings in the stack in a single string.|
 |`{``}`|Rotate|Rotate the stack respectively to the left and to the right.|
 |`r`|Reverse|Reverse the stack.|
-|`e`|Explode|Pop `x` from the stack, then add a new stack containing the characters of `x`, in order.|
 |`n`|New|Pop `x` from the stack, then split the stack in two, creating a new one: the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
 |`m`|Merge|Merge the stack with the stack underlying; if the current stack is the only one, then empty it.|
 |`d`|SDuplicate|Create a new stack identical to the underlying one.|
+|`e`|Explode|Pop `x` from the stack, then add a new stack containing the characters of `x`, in order.|
 |`l`|Length|Push the length of the stack to the stack.|
 |`` ` ``|Exec|Pop `x` from the stack, then push all the characters of `x` to the front of the instructions queue, so that the corresponding instructions are executed in order.|
 |`g`|Get|Pop `y` and `x` from the stack, then push the value of cell `(x,y)`.|
@@ -148,7 +148,7 @@ For example, consider the following code:
 "123abc;'"o;
 ```
 
-In `(0,0)` the Pointer enter string mode, which lasts until `(9,0)`; here, string `"123abc;'"` is pushed to the stack, and is printed when `o` is executed. Note that `123abc;` are not executed as instructions, and even `'` is skipped, since it does not match the `"` quote.
+In `(0,0)` the Pointer enter string mode, which lasts until `(9,0)`; here, string `"123abc;'"` is pushed to the stack, and is printed when `o` is executed. Note that `123abc;` are not executed as instructions, and even `'` is skipped, since it does not match the `"` opening quote.
 
 Consider the following more complicated example:
 
@@ -156,7 +156,7 @@ Consider the following more complicated example:
 "o;"30p
 ```
 
-At the beginning, the Pointer enters string mode, reads `"o;"`, and exits string mode at `(3,0)`; so, at `(3,0)`, the stack looks like this: `["o;"]`. Then `3` and `0` are executed; when `p` is executed, the stack looks like this `["o;", "3", "0"]`, so value `"o;"` is put at `(3,0)`, where the `"` was. The Pointer wraps around and, at `(0,0)`, enters string mode again: it reads `"o"`, `";"`, then in `(3,0)` it reads `o;`, then `"3"`, `"0"`, `"p"`; finally, it wraps around and exits string mode at `(0,0)`. At this moment, the stack looks like this: `["o;o;30p"]`. The Pointer moves to `(1,0)`, where it executes `o` (printing `"o;o;30p"`), and then executes `;` and dies.
+At the beginning, the Pointer enters string mode, reads `"o;"`, and exits string mode at `(3,0)`; so, at `(3,0)`, the stack looks like this: `["o;"]`. Then `3` and `0` are executed; when `p` is executed, the stack looks like this `["o;", "3", "0"]`, so value `"o;"` is put at `(3,0)`, where the `"` was. The Pointer wraps around and, at `(0,0)`, enters string mode again: it reads `"o"`, `";"`, then in `(3,0)` it reads `o;`, then `"3"`, `"0"`, `"p"`; finally, it wraps around and exits string mode at `(0,0)`. At this moment, the stack looks like this: `["o;o;30p"]` (plus an arbitrary number of spaces that we will ignore for the moment). The Pointer moves to `(1,0)`, where it executes `o` (printing `"o;o;30p"`), then it executes `;` and dies.
 
 Since in Pota numbers are strings, string mode is useful for pushing long numbers to the stack. For instance, the code `"123""456"+o;` will output `"579"`.
 
@@ -169,5 +169,17 @@ Sometimes it is necessary to perform boolean algebra with values obtained from C
 
 - `1$-` is equivalent to logical not.
 - `*` is equivalent to logical and.
-- `+0]` is equivalent to logical or, although if you want to use it in conjunction with `?` (CondSkip) you may as well write `+?`.
+- `+0]` is equivalent to logical or, although if you want to use it in conjunction with `?` (CondSkip) you may as well write `+?` instead of `+0]?`.
 - `+1=` is equivalent to logical xor.
+
+### SConcat, Rotate, Reverse
+These instructions affect the entire stack. Let us see what they do with some examples.
+
+`:` (SConcat) concatenates all the string in the stack into a single string. For instance, if the stack is `["abc", "def", "0"]`, after executing `:` it will look like this: `["abcdef0"]`. When used in conjunction with `~` (Pop), `:` can be used to clear the stack (whatever the stack looks like, after executing `:~` it will be empty).
+
+`{` and `}` (Rotate) rotate the stack, respectively, left and right. For instance, if the stack is `["1", "2", "3", "4"]`, after executing `{` it will look like this: `["2", "3", "4", "1"]`. After executing `}`, instead, it will look like this: `["4", "1", "2", "3"]`.
+
+`r` (Reverse) reverses the stack. For instance, if the stack is `["1", "2", "3", "4"]`, after executing `r` it will look like this: `["4", "3", "2", "1"]`.
+
+### New, Merge, SDuplicate, Explode
+

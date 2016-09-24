@@ -47,22 +47,22 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 
 | Instruction 	| Name 	| Description 	|
 |-------------	|------	|-------------	|
-|`>``<``v``^`|Arrows|Change the direction of the Pointer.|
-|`/``\``_``|``x`|Mirrors|Change the direction of the Pointer depending on the current direction. `x` chooses a random direction.|
+|`> < v ^`|Arrows|Change the direction of the Pointer.|
+|`/ \ _ | x`|Mirrors|Change the direction of the Pointer depending on the current direction. `x` chooses a random direction.|
 |`!`|Skip|Skip the next instruction/set of instructions.|
 |`?`|CondSkip|Conditional skip: pop `x` from the stack and skip the next instruction/set of instructions if `x` is anything but `"0"`.|
-|`"``'`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
-|`0``1``2``3``4`  `5``6``7``8``9`|Digits|Push the corresponding digit to the stack.|
+|`" '`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
+|`0 1 2 3 4`  `5 6 7 8 9`|Digits|Push the corresponding digit to the stack.|
 |`w`|Where|If `(x,y)` is the position of the Pointer, push `x` and `y` to the stack.|
 |`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`; note that you have to jump to the cell *before* the one with the instructions you want to execute, because the Pointer will move before adding new instructions to the instructions queue.|
-|`+``-``*``%`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
+|`+ - * %`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
 |`.`|Concat|Pop `y` and `x` from the stack, then push their string&#x2011;wise concatenation `x+y`.|
-|`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
+|`= ( ) [ ]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
 |`,`|Duplicate|Pop `x` from the stack, then push `x` and `x`.|
 |`~`|Pop|Pop `x` from the stack.|
 |`$`|Swap|Pop `y` and `x` from the stack, then push `y` and `x`.|
-|`:`|SConcat|Concatenate all the strings in the stack in a single string.|
-|`{``}`|Rotate|Rotate the stack respectively to the left and to the right.|
+|`:`|Flatten|Concatenate all the strings in the stack in a single string.|
+|`{ }`|Rotate|Rotate the stack respectively to the left and to the right.|
 |`r`|Reverse|Reverse the stack.|
 |`n`|New|Pop `x` from the stack, then split the stack in two, creating a new one: the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
 |`m`|Merge|Merge the stack with the stack underlying; if the current stack is the only one, then empty it.|
@@ -83,7 +83,7 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 |`;`|Die|Stop being alive.|
 
 ### Arrows
-When one of the instructions `>``<``v``^` is executed, the direction of the Pointer changes immediately.
+When one of the instructions `> < v ^` is executed, the direction of the Pointer changes immediately.
 - `>`: Right `(1,0)`
 - `<`: Left `(-1,0)`
 - `v`: Down `(0,1)`
@@ -99,7 +99,7 @@ v
 At the beginning of the execution, a Pointer is created ad `(0,0)`, facing Right, but it immediately executes `v`, so its directions becomes Down. The Pointer then moves to `(0,1)`, where it executes `^`, so that it faces Up. With the next move, the Pointer goes to `(0,0)` again, where it executes `v` and changes its direction to Down. This sequence of actions is clearly repeated indefinitely, while the Pointer endlessly bounces from `(0,0)` to `(0,1)` and back.
 
 ### Mirrors
-When one of the instructions `/``\``_``|``x` is executed, the direction of the Pointer changes immediately.  
+When one of the instructions `/ \ _ | x` is executed, the direction of the Pointer changes immediately.  
 `x` selects a random direction.  
 The other mirrors behave as follows; if the direction was `(u,v)`, it becomes
 - `/`: `(-v,-u)`
@@ -141,7 +141,7 @@ In this example the Pointer enters string mode and pushes `"!;0o"` to the stack.
 1. If `x` is `"0"` do nothing, otherwise execute `!`.
 
 ### StringMode
-When the Pointer executed one of `"` `'` it enters string mode: until a matching quote is found, all the characters encountered are added verbatim to a temporary string, that is pushed to the stack when the Pointer exits string mode.  
+When the Pointer executed one of `" '` it enters string mode: until a matching quote is found, all the characters encountered are added verbatim to a temporary string, that is pushed to the stack when the Pointer exits string mode.  
 For example, consider the following code:
 
 ```
@@ -172,14 +172,21 @@ Sometimes it is necessary to perform boolean algebra with values obtained from C
 - `+0]` is equivalent to logical or, although if you want to use it in conjunction with `?` (CondSkip) you may as well write `+?` instead of `+0]?`.
 - `+1=` is equivalent to logical xor.
 
-### SConcat, Rotate, Reverse
+### Flatten, Rotate, Reverse
 These instructions affect the entire stack. Let us see what they do with some examples.
 
-`:` (SConcat) concatenates all the string in the stack into a single string. For instance, if the stack is `["abc", "def", "0"]`, after executing `:` it will look like this: `["abcdef0"]`. When used in conjunction with `~` (Pop), `:` can be used to clear the stack (whatever the stack looks like, after executing `:~` it will be empty).
+`:` (Flatten) concatenates all the string in the stack into a single string. For instance, if the stack is `["abc", "def", "0"]`, after executing `:` it will look like this: `["abcdef0"]`.  
+When used in conjunction with `~` (Pop), `:` can be used to clear the stack (whatever the stack looks like, after executing `:~` it will be empty).
 
 `{` and `}` (Rotate) rotate the stack, respectively, left and right. For instance, if the stack is `["1", "2", "3", "4"]`, after executing `{` it will look like this: `["2", "3", "4", "1"]`. After executing `}`, instead, it will look like this: `["4", "1", "2", "3"]`.
 
 `r` (Reverse) reverses the stack. For instance, if the stack is `["1", "2", "3", "4"]`, after executing `r` it will look like this: `["4", "3", "2", "1"]`.
 
 ### New, Merge, SDuplicate, Explode
+Pointers support multiple stacks, although only the topmost one can ever be accessed.
+
+`n` (New) splits the topmost stack: `x` is popped, then the last `x` elements of the stack are moved to a new stack, which is placed "on top" of the old one. For instance, if the stack is `["a", "b", "c", "2"]`, when `n` is executed `"2"` is popped, then the last `2` elements are moved to a new stack. In the end there will be two stacks, and they will look like this: `["a"] ["b", "c"]`.
+
+`m` (Merge) merges the two topomost stacks. For instance, if there are three stacks `["a"] ["b", "c"] ["d", "e"]`, after executing `m` there will be two, looking like this: `["a"] ["b", "c", "d", "e"]`.  
+If there is only one stack, `m` will clear it.
 

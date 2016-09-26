@@ -54,7 +54,7 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 |`"``'`|StringMode|Start/end string mode. When in string mode, the Pointer pushes a string containing the instructions it finds to the stack instead of executing them.|
 |`0``1``2``3``4`  `5``6``7``8``9`|Digits|Push the corresponding digit to the stack.|
 |`w`|Where|If `(x,y)` is the position of the Pointer, push `x` and `y` to the stack.|
-|`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`; note that you have to jump to the cell *before* the one with the instructions you want to execute, because the Pointer will move before adding new instructions to the instructions queue.|
+|`j`|Jump|Pop `y` and `x` from the stack and jump to `(x,y)`.|
 |`+``-``*``%`|Arith|Pop `y` and `x` from the stack, then push `x operator y`; if `operator` is `%`, push instead `x div y` and `x mod y`.|
 |`.`|Concat|Pop `y` and `x` from the stack, then push their string&#x2011;wise concatenation `x+y`.|
 |`=``(``)``[``]`|Cmp|Pop `y` and `x` from the stack, then push `"1"` if `x operator y` holds, otherwise push `"0"`. `=` is string&#x2011;wise equality, `(` and `)` are string&#x2011;wise lexicographical comparisons (respectively smaller than, larger than), `[` and `]` are integer comparisons (respectively smaller than, larger than).
@@ -160,6 +160,12 @@ At the beginning, the Pointer enters string mode, reads `"o;"`, and exits string
 
 Since in Pota numbers are strings, string mode is useful for pushing long numbers to the stack. For instance, the code `"123""456"+o;` will output `"579"`.
 
+### Jump
+`j` (Jump) lets the Pointer jump anywhere in the code grid, by popping `y` and `x` from the stack and teleporting to `(x,y)`.  
+There are two things to bear in mind:
+- the Pointer is not allowed to jump to `(x,y)` if either `x<0` or `y<0`
+- the Pointer should jump to the cell *before* the one containing the instructions you want to execute, as the Pointer will move before adding new instructions to the instructions queue
+
 ### Cmp
 `=` is *string-wise* equality: for instance, `"1""01"=o;` will output `"0"`, since `"1"!="01"`, although `1=01`.
 
@@ -196,5 +202,5 @@ If there is only one stack, `m` will clear it.
 ### Get, Put
 Pota programs have the ability to read and modify their own source code. There are two main reasons for doing this.
 
-1. Storage: regions of the source code that are never visited by Pointers can be used to store and retrieve data. Negative regions of the code (either `x<0` or `y<0`) are well suited for this purpose, since a Pointer cannot visit them.
-2. Execution: regions of the source code that are eventually visited by Pointers can be modified to cleverly alter their behaviour in potentially infinitely many ways.
+1. **Storage**: regions of the source code that are never visited by Pointers can be used to store and retrieve data. Negative regions of the code (either `x<0` or `y<0`) are well suited for this purpose, since a Pointer cannot visit them.
+2. **Execution**: regions of the source code that are eventually visited by Pointers can be modified to cleverly alter their behaviour in potentially infinitely many ways.

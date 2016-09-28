@@ -63,8 +63,8 @@ Here is the complete list of Pota instructions; see below for more detailed desc
 |`,`|Duplicate|Pop `x` from the stack, then push `x` and `x`.|
 |`~`|Pop|Pop `x` from the stack.|
 |`$`|Swap|Pop `y` and `x` from the stack, then push `y` and `x`.|
-|`:`|Flatten|Concatenate all the strings in the stack in a single string.|
-|`f`|Intercalate|Pop `x` from the stack, then concatenate all the string in the stack using `x ` as separator.|
+|`:`|Flatten'|Concatenate all the strings in the stack in a single string.|
+|`f`|Flatten|Pop `x` from the stack, then concatenate all the string in the stack using `x ` as separator.|
 |`{ }`|Rotate|Rotate the stack respectively to the left and to the right.|
 |`r`|Reverse|Reverse the stack.|
 |`n`|New|Pop `x` from the stack, then split the stack in two, creating a new one: the last `x` elements of the old stack, preserving their order, become the elements of the new stack.|
@@ -192,13 +192,13 @@ Sometimes it is necessary to perform boolean algebra with values obtained from C
 - `+0]` is equivalent to logical or, although if you want to use it in conjunction with `?` (CondSkip) you may as well write `+?` instead of `+0]?`.
 - `+1=` is equivalent to logical xor.
 
-### Flatten, Intercalate, Rotate, Reverse
+### Flatten', Flatten, Intercalate, Rotate, Reverse
 These instructions affect the entire stack. Let us see what they do with some examples.
 
-`:` (Flatten) concatenates all the string in the stack into a single string. For instance, if the stack is `["abc", "def", "0"]`, after executing `:` it will look like this: `["abcdef0"]`.  
+`:` (Flatten') concatenates all the string in the stack into a single string. For instance, if the stack is `["abc", "def", "0"]`, after executing `:` it will look like this: `["abcdef0"]`.  
 When used in conjunction with `~` (Pop), `:` can be used to clear the stack (whatever the stack looks like, after executing `:~` it will be empty).
 
-`f` (Intercalate) is the general version of `:`, as it accepts the separator as an argument. `f` pops `x` from the stack and uses it as a separator to concatenate all the strings in the stack. For instance, if the stack is `["ab", "cd", "ef", ", "]`, after executing `f` it will look like this: `["ab, cd, ef"]`.  
+`f` (Flatten) is the general version of `:`, as it accepts the separator as an argument. `f` pops `x` from the stack and uses it as a separator to concatenate all the strings in the stack. For instance, if the stack is `["ab", "cd", "ef", ", "]`, after executing `f` it will look like this: `["ab, cd, ef"]`.  
 `:` is equivalent to `""f`.
 
 `{` and `}` (Rotate) rotate the stack, respectively, left and right. For instance, if the stack is `["1", "2", "3", "4"]`, after executing `{` it will look like this: `["2", "3", "4", "1"]`. After executing `}`, instead, it will look like this: `["4", "1", "2", "3"]`.
